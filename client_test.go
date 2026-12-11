@@ -2325,7 +2325,7 @@ func TestClient_GetFavorites(t *testing.T) {
 			"by":     filter.By,
 		}).
 		Reply(http.StatusOK).
-		JSON(favoritesResp)
+		JSON(map[string]interface{}{"success": true, "favorites": favoritesResp.Favorites})
 
 	data, status, err := c.GetFavorites(site, customer, filter)
 	if err != nil {
@@ -2341,7 +2341,7 @@ func TestClient_GetFavorites(t *testing.T) {
 	}
 
 	if !reflect.DeepEqual(favoritesResp.Favorites, data.Favorites) {
-		t.Errorf("%v", err)
+		t.Errorf("unexpected favorites: got %#v, want %#v", data.Favorites, favoritesResp.Favorites)
 	}
 }
 
