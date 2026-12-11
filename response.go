@@ -435,7 +435,7 @@ type CartResponse struct {
 // FavoritesResponse type.
 type FavoritesResponse struct {
 	SuccessfulResponse
-	Favorites []FavoriteCustomerOffer `json:"cart"`
+	Favorites []FavoriteCustomerOffer `json:"favorites"`
 }
 
 // DeliveryShipmentsResponse type.
