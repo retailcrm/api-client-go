@@ -3042,16 +3042,19 @@ func (c *Client) SourcesUpload(sources []Source) (SourcesResponse, int, error) {
 		"sources": {string(sourcesJSON)},
 	}
 
-	data, status, err := c.PostRequest("/web-analytics/sources/upload", p)
-	if err != nil {
+	data, status, requestErr := c.PostRequest("/web-analytics/sources/upload", p)
+	if requestErr != nil && status != http.StatusBadRequest && status != 460 {
+		return resp, status, requestErr
+	}
+	if err := json.Unmarshal(data, &resp); err != nil {
 		return resp, status, err
 	}
-
-	err = json.Unmarshal(data, &resp)
-	if err != nil {
-		return resp, status, err
+	if status == http.StatusBadRequest || status == 460 {
+		if _, ok := AsAPIError(requestErr); ok {
+			return resp, status, requestErr
+		}
+		return resp, status, NewAPIError(resp.ErrorMsg).withWrapped(ErrGeneric).withErrors(resp.Errors)
 	}
-
 	return resp, status, nil
 }
 

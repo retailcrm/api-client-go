@@ -2910,7 +2910,7 @@ func TestClient_ClientIdsUpload_Fail(t *testing.T) {
 		BodyString(`
 			{
 				"errorMsg": "ClientIds are loaded with errors",
-				"errors": [0: "customer: Set one of the following fields: id, externalId"]
+				"errors": ["customer: Set one of the following fields: id, externalId"]
 			}
 		`)
 
@@ -3001,7 +3001,7 @@ func TestClient_SourcesUpload_Fail(t *testing.T) {
 		BodyString(`
 			{
 				"errorMsg": "ClientIds are loaded with errors",
-				"errors": [0: "customer: Set one of the following fields: id, externalId"]
+				"errors": ["customer: Set one of the following fields: id, externalId"]
 			}
 		`)
 

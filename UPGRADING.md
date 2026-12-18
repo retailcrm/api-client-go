@@ -90,3 +90,11 @@ Cancellation no longer affects other clones or the original client.
 Configure the client before cloning: later configuration changes on the original do not propagate to existing clones.
 The HTTP client, logger and rate limiter are shared; cloning does not reset rate limits.
 Do not modify client settings concurrently with cloning or requests.
+
+### Sources upload responses
+
+`SourcesUpload` now returns decoded response details alongside the error for HTTP
+400 and 460. Check the HTTP status and `Success` before treating a batch as accepted.
+`FailedSources` reads the API field `failedSources`.
+Array validation errors are available in `Errors` under their decimal indexes.
+`Source.ClientID` is serialized as `clientId`, matching the API field name.

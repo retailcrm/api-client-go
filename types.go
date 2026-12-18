@@ -95,7 +95,7 @@ type Source struct {
 	Campaign string                    `json:"campaign,omitempty"`
 	Keyword  string                    `json:"keyword,omitempty"`
 	Content  string                    `json:"content,omitempty"`
-	ClientID string                    `json:"client_id,omitempty"`
+	ClientID string                    `json:"clientId,omitempty"`
 	Site     string                    `json:"site,omitempty"`
 	Order    *LinkedOrder              `json:"order,omitempty"`
 	Customer *SerializedEntityCustomer `json:"customer,omitempty"`
