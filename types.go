@@ -15,8 +15,9 @@ const ByID = "id"
 // ByExternalID is "externalId" constant to use as `by` property in methods.
 const ByExternalID = "externalId"
 
-// HTTPStatusUnknown can return for the method `/api/v5/customers/upload`, `/api/v5/customers-corporate/upload`,
-// `/api/v5/orders/upload`.
+// HTTPStatusUnknown is a status code returned by `/api/v5/customers/upload`,
+// `/api/v5/customers-corporate/upload`, `/api/v5/orders/upload`, and
+// `/api/v5/web-analytics/sources/upload`.
 const HTTPStatusUnknown = 460
 
 // Client type.
@@ -95,7 +96,7 @@ type Source struct {
 	Campaign string                    `json:"campaign,omitempty"`
 	Keyword  string                    `json:"keyword,omitempty"`
 	Content  string                    `json:"content,omitempty"`
-	ClientID string                    `json:"client_id,omitempty"`
+	ClientID string                    `json:"clientId,omitempty"`
 	Site     string                    `json:"site,omitempty"`
 	Order    *LinkedOrder              `json:"order,omitempty"`
 	Customer *SerializedEntityCustomer `json:"customer,omitempty"`

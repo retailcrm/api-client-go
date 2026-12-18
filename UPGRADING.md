@@ -90,3 +90,22 @@ Cancellation no longer affects other clones or the original client.
 Configure the client before cloning: later configuration changes on the original do not propagate to existing clones.
 The HTTP client, logger and rate limiter are shared; cloning does not reset rate limits.
 Do not modify client settings concurrently with cloning or requests.
+
+### Sources upload responses
+
+`SourcesUpload` now returns decoded response details alongside the error for HTTP
+400 and 460. Even when `err != nil`, check `FailedSources` for rejected sources.
+
+- HTTP 400 may include individual rejections or a request-level error.
+- HTTP 460 (`HTTPStatusUnknown`) indicates partial success. Retrying the entire
+  batch may resend sources that were already accepted.
+
+An empty `FailedSources` list alone does not confirm success. Check the error,
+HTTP status, and `Success` before treating the whole batch as accepted.
+
+`FailedSources` reads the API field `failedSources`. For backward compatibility,
+`Errors` remains a `map[string]string` whether the API returns an object or an
+array. Object keys are preserved. Array entries use zero-based string keys
+such as `"0"` and `"1"`.
+
+`Source.ClientID` is serialized as `clientId`, matching the API field name.

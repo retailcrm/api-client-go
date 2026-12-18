@@ -2997,7 +2997,11 @@ func (c *Client) ClientIdsUpload(clientIds []ClientID) (ClientIDResponse, int, e
 	return resp, status, nil
 }
 
-// SourcesUpload uploading of sources
+// SourcesUpload uploads web analytics sources.
+//
+// HTTP 400 and 460 responses may include validation details and rejected sources.
+// SourcesUpload returns these details alongside the error so callers can inspect
+// individual failures.
 //
 // For more information see https://docs.simla.com/Developers/API/APIVersions/APIv5#post--api-v5-web-analytics-sources-upload
 //
@@ -3042,16 +3046,19 @@ func (c *Client) SourcesUpload(sources []Source) (SourcesResponse, int, error) {
 		"sources": {string(sourcesJSON)},
 	}
 
-	data, status, err := c.PostRequest("/web-analytics/sources/upload", p)
-	if err != nil {
+	data, status, requestErr := c.PostRequest("/web-analytics/sources/upload", p)
+	if requestErr != nil && status != http.StatusBadRequest && status != HTTPStatusUnknown {
+		return resp, status, requestErr
+	}
+	if err := json.Unmarshal(data, &resp); err != nil {
 		return resp, status, err
 	}
-
-	err = json.Unmarshal(data, &resp)
-	if err != nil {
-		return resp, status, err
+	if status == http.StatusBadRequest || status == HTTPStatusUnknown {
+		if _, ok := AsAPIError(requestErr); ok {
+			return resp, status, requestErr
+		}
+		return resp, status, NewAPIError(resp.ErrorMsg).withWrapped(ErrGeneric).withErrors(resp.Errors)
 	}
-
 	return resp, status, nil
 }
 

@@ -678,7 +678,7 @@ type ClientIDResponse struct {
 type SourcesResponse struct {
 	ErrorMsg      string            `json:"errorMsg,omitempty"`
 	Errors        map[string]string `json:"errors,omitempty"`
-	FailedSources []Source          `json:"failed_sources,omitempty"`
+	FailedSources []Source          `json:"failedSources,omitempty"`
 	Success       bool              `json:"success"`
 }
 
