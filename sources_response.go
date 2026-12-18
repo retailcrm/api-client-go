@@ -5,7 +5,8 @@ import (
 	"strconv"
 )
 
-// UnmarshalJSON accepts object and array validation errors returned by the API.
+// UnmarshalJSON accepts validation errors as either an object or an array.
+// It decodes both formats into the existing map to preserve backward compatibility.
 func (r *SourcesResponse) UnmarshalJSON(data []byte) error {
 	type response SourcesResponse
 	var wire struct {

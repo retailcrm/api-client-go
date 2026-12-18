@@ -15,8 +15,9 @@ const ByID = "id"
 // ByExternalID is "externalId" constant to use as `by` property in methods.
 const ByExternalID = "externalId"
 
-// HTTPStatusUnknown can return for the method `/api/v5/customers/upload`, `/api/v5/customers-corporate/upload`,
-// `/api/v5/orders/upload`.
+// HTTPStatusUnknown is a status code returned by `/api/v5/customers/upload`,
+// `/api/v5/customers-corporate/upload`, `/api/v5/orders/upload`, and
+// `/api/v5/web-analytics/sources/upload`.
 const HTTPStatusUnknown = 460
 
 // Client type.
