@@ -25,7 +25,8 @@ type KnowledgeBaseDocumentInput struct {
 	Title               *string `json:"title,omitempty"`
 	Content             *string `json:"content,omitempty"`
 	SectionID           *int    `json:"sectionId,omitempty"`
-	AvailableForCopilot *bool   `json:"availableForCopilot,omitempty"`
+	AvailableForAI      *bool   `json:"availableForAi,omitempty"`
+	AvailableForCopilot *bool   `json:"availableForCopilot,omitempty"` // Deprecated: use AvailableForAI.
 	ExternalID          *string `json:"externalId,omitempty"`
 	// ClearExternalID sends externalId=null, taking precedence over ExternalID.
 	ClearExternalID bool `json:"-"`
@@ -37,7 +38,8 @@ type KnowledgeBaseDocument struct {
 	SectionID           *int                       `json:"sectionId"`
 	Title               string                     `json:"title"`
 	Content             *string                    `json:"content"`
-	AvailableForCopilot bool                       `json:"availableForCopilot"`
+	AvailableForAI      bool                       `json:"availableForAi"`
+	AvailableForCopilot bool                       `json:"availableForCopilot"` // Deprecated: use AvailableForAI.
 	ExternalID          *string                    `json:"externalId"`
 	ContentHash         *string                    `json:"contentHash"`
 	File                *KnowledgeBaseDocumentFile `json:"file"`
@@ -82,7 +84,8 @@ type KnowledgeBaseDocumentsFilter struct {
 	ExternalIDs         []string `url:"externalIds,omitempty,brackets"`
 	SectionID           int      `url:"sectionId,omitempty"`
 	DirectOnly          *bool    `url:"directOnly,omitempty,int"`
-	AvailableForCopilot *bool    `url:"availableForCopilot,omitempty,int"`
+	AvailableForAI      *bool    `url:"availableForAi,omitempty,int"`
+	AvailableForCopilot *bool    `url:"availableForCopilot,omitempty,int"` // Deprecated: use AvailableForAI.
 	HasFile             *bool    `url:"hasFile,omitempty,int"`
 	Search              string   `url:"search,omitempty"`
 }

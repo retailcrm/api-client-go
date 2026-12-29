@@ -34,8 +34,8 @@ func TestKnowledgeBaseWrites(t *testing.T) {
 			resp, status, err := c.KnowledgeBaseDocumentCreate(KnowledgeBaseDocumentInput{Title: &name, ExternalID: &externalID})
 			return resp.Success, status, err
 		}},
-		{name: "document edit", path: "documents/7/edit", field: "document", payload: `{"content":"","sectionId":0,"availableForCopilot":false}`, by: "id", call: func(c *Client) (bool, int, error) {
-			resp, status, err := c.KnowledgeBaseDocumentEdit("7", KnowledgeBaseDocumentInput{Content: &text, SectionID: &zero, AvailableForCopilot: &disabled}, "id")
+		{name: "document edit", path: "documents/7/edit", field: "document", payload: `{"content":"","sectionId":0,"availableForAi":false}`, by: "id", call: func(c *Client) (bool, int, error) {
+			resp, status, err := c.KnowledgeBaseDocumentEdit("7", KnowledgeBaseDocumentInput{Content: &text, SectionID: &zero, AvailableForAI: &disabled}, "id")
 			return resp.Success, status, err
 		}},
 		{name: "document delete", path: "documents/doc-7/delete", field: "", payload: ``, by: "externalId", call: func(c *Client) (bool, int, error) {
@@ -87,12 +87,12 @@ func TestKnowledgeBaseReads(t *testing.T) {
 			call: func(c *Client) (any, int, error) { return c.KnowledgeBaseDocument("doc-7", "") }},
 		{name: "documents", path: "documents", query: url.Values{
 			"limit": {"20"}, "cursor": {"opaque+/="}, "filter[ids][]": {"7", "8"}, "filter[externalIds][]": {"doc-7"},
-			"filter[sectionId]": {"1"}, "filter[directOnly]": {"1"}, "filter[availableForCopilot]": {"0"},
+			"filter[sectionId]": {"1"}, "filter[directOnly]": {"1"}, "filter[availableForAi]": {"0"},
 			"filter[hasFile]": {"0"}, "filter[search]": {"Shipping"},
-		}, response: `{"success":true,"pagination":{"nextCursor":"next+/="},"documents":[{"id":7,"title":"Shipping","content":"# Shipping","availableForCopilot":false}]}`,
+		}, response: `{"success":true,"pagination":{"nextCursor":"next+/="},"documents":[{"id":7,"title":"Shipping","content":"# Shipping","availableForAi":false}]}`,
 			call: func(c *Client) (any, int, error) {
 				return c.KnowledgeBaseDocuments(KnowledgeBaseDocumentsRequest{Limit: 20, Cursor: "opaque+/=", Filter: KnowledgeBaseDocumentsFilter{
-					IDs: []int{7, 8}, ExternalIDs: []string{"doc-7"}, SectionID: 1, DirectOnly: &enabled, AvailableForCopilot: &disabled, HasFile: &disabled, Search: "Shipping",
+					IDs: []int{7, 8}, ExternalIDs: []string{"doc-7"}, SectionID: 1, DirectOnly: &enabled, AvailableForAI: &disabled, HasFile: &disabled, Search: "Shipping",
 				}})
 			}},
 		{name: "history", path: "documents/history", query: url.Values{"limit": {"20"}, "filter[sinceId]": {"12"}, "filter[documentId]": {"7"}, "filter[startDate]": {"2026-10-26 10:00:00"}, "filter[endDate]": {"2026-10-26 11:00:00"}},
